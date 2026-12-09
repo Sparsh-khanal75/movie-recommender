@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineMatch · movie recommendations</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Cine<span>Match</span></h1>
+    <p>Pick a few films you love. Get recommendations, each with the reason behind it.</p>
+  </header>
+
+  <main>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="new" role="tab" aria-selected="true">I'm new: pick movies</button>
+      <button class="tab" data-tab="existing" role="tab" aria-selected="false">MovieLens user ID</button>
+    </nav>
+
+    <section id="tab-new" class="panel">
+      <label for="search">Search the catalogue</label>
+      <input id="search" type="search" placeholder="e.g. Matrix, Amélie, Heat…" autocomplete="off" maxlength="100">
+      <ul id="results" class="results"></ul>
+      <div id="liked" class="chips" aria-live="polite"></div>
+      <button id="recommend" class="primary" disabled>Recommend</button>
+    </section>
+
+    <section id="tab-existing" class="panel hidden">
+      <label for="user">User ID (1–610)</label>
+      <div class="row">
+        <input id="user" type="number" min="1" max="610" value="1">
+        <button id="recommend-user" class="primary">Recommend</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" aria-live="polite"></p>
+    <h2 id="heading" class="hidden"></h2>
+    <div id="cards" class="cards"></div>
+  </main>
+
+  <footer>
+    Trained on <a href="https://grouplens.org/datasets/movielens/">MovieLens</a> ratings ·
+    <a href="/docs">API docs</a>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

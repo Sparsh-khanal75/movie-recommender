@@ -1,0 +1,115 @@
+{
+  "dataset": {
+    "name": "MovieLens ml-latest-small",
+    "ratings": 100836,
+    "users": 610,
+    "movies": 9742
+  },
+  "protocol": {
+    "split": "per-user temporal: newest 20% of each user's ratings held out",
+    "relevant": "held-out movies rated >= 4.0",
+    "seen_items_excluded": true,
+    "k": 10,
+    "tuning": "hybrid weights grid-searched on a validation split cut from training data"
+  },
+  "hybrid_weights": {
+    "popularity": 0.1,
+    "svd": 0.1,
+    "ease": 0.8
+  },
+  "validation_ndcg": 0.1151,
+  "test": {
+    "popularity": {
+      "precision@10": 0.0571,
+      "recall@10": 0.0497,
+      "ndcg@10": 0.0743,
+      "hit_rate@10": 0.3193,
+      "coverage": 0.0101,
+      "novelty": 1.52,
+      "users_evaluated": 592
+    },
+    "content": {
+      "precision@10": 0.0076,
+      "recall@10": 0.0088,
+      "ndcg@10": 0.0095,
+      "hit_rate@10": 0.0709,
+      "coverage": 0.1756,
+      "novelty": 6.6344,
+      "users_evaluated": 592
+    },
+    "itemknn": {
+      "precision@10": 0.0686,
+      "recall@10": 0.0674,
+      "ndcg@10": 0.0907,
+      "hit_rate@10": 0.3716,
+      "coverage": 0.0535,
+      "novelty": 2.2954,
+      "users_evaluated": 592
+    },
+    "svd": {
+      "precision@10": 0.0696,
+      "recall@10": 0.0705,
+      "ndcg@10": 0.0887,
+      "hit_rate@10": 0.397,
+      "coverage": 0.0548,
+      "novelty": 2.2675,
+      "users_evaluated": 592
+    },
+    "ease": {
+      "precision@10": 0.0824,
+      "recall@10": 0.0828,
+      "ndcg@10": 0.1022,
+      "hit_rate@10": 0.4544,
+      "coverage": 0.062,
+      "novelty": 2.3592,
+      "users_evaluated": 592
+    },
+    "hybrid": {
+      "precision@10": 0.0843,
+      "recall@10": 0.0865,
+      "ndcg@10": 0.1047,
+      "hit_rate@10": 0.4595,
+      "coverage": 0.0509,
+      "novelty": 2.1904,
+      "users_evaluated": 592
+    }
+  },
+  "cold_start": {
+    "max_train_ratings": 30,
+    "users": 167,
+    "results": {
+      "popularity": {
+        "precision@10": 0.0281,
+        "recall@10": 0.0632,
+        "ndcg@10": 0.0548,
+        "hit_rate@10": 0.2096,
+        "coverage": 0.0028,
+        "novelty": 1.4048,
+        "users_evaluated": 167
+      },
+      "hybrid": {
+        "precision@10": 0.0521,
+        "recall@10": 0.1346,
+        "ndcg@10": 0.091,
+        "hit_rate@10": 0.3713,
+        "coverage": 0.0377,
+        "novelty": 2.2864,
+        "users_evaluated": 167
+      }
+    }
+  },
+  "model_params": {
+    "ease": {
+      "l2": 200.0,
+      "min_count": 2
+    },
+    "svd": {
+      "factors": 20
+    },
+    "itemknn": {
+      "k": 100,
+      "shrink": 50.0
+    }
+  },
+  "runtime_seconds": 116.2
+}
